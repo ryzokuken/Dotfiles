@@ -32,7 +32,9 @@ Global instructions deploy to `~/.claude/`. Edit them here, then `chezmoi apply`
 - `dot_agents/skills/` — skills in the open Agent Skills format, deployed to `~/.agents/skills/`;
   `dot_claude/skills/symlink_<name>` links each into `~/.claude/skills/`, the same layout
   `pnpx skills@latest add -g -a claude-code` produces. `promote-prefs` and `fix-issue` live
-  here.
+  here. Third-party skills (`find-docs`, `exa-search`) come from `.chezmoiexternal.toml`,
+  refreshed weekly by `chezmoi apply` (`-R` forces it); they get the same symlinks. Decisions:
+  `docs/adr/`.
 - `dot_claude/hooks/guard-bash.mjs` — PreToolUse guard that blocks recursive forced `rm` and
   pushes to `main`/`master`. Its tests are in `tests/`; run `node --test "tests/*.test.mjs"` after editing it.
 - `dot_claude/executable_statusline.sh` — status bar: context bar, 5h/7d rate-limit bars with
@@ -43,12 +45,21 @@ Global instructions deploy to `~/.claude/`. Edit them here, then `chezmoi apply`
 
 `dot_claude/modify_settings.json` is a modify-template that owns only the stable keys of
 `~/.claude/settings.json`: `permissions.defaultMode`, `permissions.deny`, `hooks.PreToolUse`, and
-`statusLine` (Linux). Everything else (plugin toggles, model, `skillOverrides`, `env`) churns, so it
+`statusLine` (Linux), and `env.EXA_API_KEY`. Everything else (plugin toggles, model,
+`skillOverrides`, other `env` keys) churns, so it
 stays machine-local and passes through untouched; change those with `/plugin` or `/config`, and
 change owned keys in the template, since `chezmoi apply` overwrites them. The template re-sorts
 keys, so `chezmoi status` shows `MM` after Claude Code rewrites the file; that is harmless. The
 guard hook runs with `"onFailure": "block"` (needs Claude Code 2.1.295), so a missing script blocks
 Bash until `chezmoi apply` restores it. `settings.local.json` stays untracked.
+
+## Secrets
+
+Bitwarden is the only secret store (ADR 0004). `.chezmoi.toml.tmpl` is the only template that
+reads it, at `chezmoi init`, into local config data; other templates read that data, so daily
+`apply` never prompts. Bootstrap or rotate on a machine: install the `bw` CLI (winget
+`Bitwarden.CLI`, `pacman -S bitwarden-cli`), `bw login` once, then
+`export BW_SESSION="$(bw unlock --raw)"; chezmoi init`. Items: `Exa API` (password = key).
 
 `prek` runs shellcheck, shfmt (2-space), and the guard tests on commit.
 

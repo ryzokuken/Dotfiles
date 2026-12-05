@@ -1,0 +1,12 @@
+# Third-party agent skills (ADR 0001): upstream SKILL.md files, refreshed weekly by `chezmoi apply`.
+# dot_claude/skills/symlink_<name> links each into ~/.claude/skills/.
+
+[".agents/skills/find-docs/SKILL.md"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/upstash/context7/master/skills/find-docs/SKILL.md"
+    refreshPeriod = "168h"
+
+[".agents/skills/exa-search/SKILL.md"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/exa-labs/agent-skills/main/skills/exa-search/SKILL.md"
+    refreshPeriod = "168h"

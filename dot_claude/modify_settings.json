@@ -1,8 +1,12 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /*
   Owns only the keys below; everything else in ~/.claude/settings.json (plugin toggles, model,
-  skillOverrides, env) stays machine-local and passes through untouched.
+  skillOverrides, other env keys) stays machine-local and passes through untouched.
+  env.EXA_API_KEY comes from config data that `chezmoi init` reads from Bitwarden (ADR 0004).
 */ -}}
+{{- if not .exa_api_key -}}
+{{-   fail "modify_settings.json: exa_api_key missing from chezmoi config data; run `export BW_SESSION=\"$(bw unlock --raw)\"; chezmoi init` (ADR 0004)" -}}
+{{- end -}}
 {{- $settings := dict -}}
 {{- if .chezmoi.stdin -}}
 {{-   $settings = fromJson .chezmoi.stdin -}}
@@ -53,6 +57,7 @@
 {{- $settings = setValueAtPath "permissions.defaultMode" "auto" $settings -}}
 {{- $settings = setValueAtPath "permissions.deny" $deny $settings -}}
 {{- $settings = setValueAtPath "hooks.PreToolUse" (list $guard) $settings -}}
+{{- $settings = setValueAtPath "env.EXA_API_KEY" .exa_api_key $settings -}}
 {{- if ne .chezmoi.os "windows" -}}
 {{-   $statusLine := dict "type" "command" "command" (joinPath .chezmoi.homeDir ".claude/statusline.sh") -}}
 {{-   $settings = setValueAtPath "statusLine" $statusLine $settings -}}

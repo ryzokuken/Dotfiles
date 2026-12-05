@@ -8,7 +8,7 @@ machine learns a durable one.
 - Reach for PowerShell only when a task needs it, and call the command itself, with no
   `pwsh -Command` wrapper.
 - Packages: the `winget` CLI (`winget show --id <Id> -e`, then `winget install`), not an MCP server.
-- winget portable installs (`actionlint`, `zizmor`, `shellcheck`, `shfmt`) are missing from a
+- winget portable installs (`actionlint`, `zizmor`, `shellcheck`, `shfmt`, `bw`) are missing from a
   session's frozen PATH; invoke the binary by path, or prepend
   `$LOCALAPPDATA/Microsoft/WinGet/Links` for a `prek run`.
 - Deletion: no `trash` or `gio` here; list files before removing and never `rm -rf`.

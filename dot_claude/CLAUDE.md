@@ -33,7 +33,8 @@ GitHub reviews and comments); network or credential access beyond reading (cloni
 ## Working style
 - A file the user names is the file; leave its neighbours alone.
 - Training data is not a source: verify real events, orgs, tracker state, and versions with a tool,
-  or omit them. Look up in order: installed source, official docs, Context7, Exa, WebSearch.
+  or omit them. Look up in order: installed source, official docs, Context7 (`find-docs`), Exa
+  (`exa-search`), WebSearch.
 - Edit with Read + Edit; keep Bash commands small and single-purpose.
 - Subagent reports: relay what it executed or measured; verify what it merely asserted about
   context before anything irreversible. A stalled reviewer gets unstuck, not replaced by a skim
@@ -61,10 +62,10 @@ GitHub reviews and comments); network or credential access beyond reading (cloni
   (flying-dutchman).
 
 ## Skills
-- Write skills in the open Agent Skills format (`SKILL.md`); install with `pnpx skills@latest
-  add <source> -g -a claude-code`. Plugins (author's marketplace, autoUpdate): hooks, MCP, agents.
-- Each skill loads from one source: global plugins in a solo project, vendored copies in a project
-  with other contributors (`promote-prefs` init has the steps).
+- Skills use the Agent Skills format (`SKILL.md`). One source per tool (dotfiles ADR 0001): author's
+  CLI + skill as a chezmoi external, else author's plugin (autoUpdate); connectors only off-code.
+- Each skill loads from one source: global in a solo project, vendored (`pnpx skills@latest add`)
+  in a project with other contributors (`promote-prefs` init has the steps).
 - HTML, CSS, browser JS: `modern-web-guidance` first, even when another skill drives the work;
   `impeccable` for design, critique, polish. Verify UI with `agent-browser`, whose skill is
   vendored in browser projects only; no Playwright MCP, no Claude-in-Chrome.
