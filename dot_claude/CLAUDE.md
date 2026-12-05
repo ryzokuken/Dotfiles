@@ -63,7 +63,8 @@ GitHub reviews and comments); network or credential access beyond reading (cloni
 
 ## Skills
 - Skills use the Agent Skills format (`SKILL.md`). One source per tool (dotfiles ADR 0001): author's
-  CLI + skill as a chezmoi external, else author's plugin (autoUpdate); connectors only off-code.
+  CLI + skill via `pnpx skills@latest add -g` (lock tracked in dotfiles), else author's plugin
+  (autoUpdate); connectors only off-code.
 - Each skill loads from one source: global in a solo project, vendored (`pnpx skills@latest add`)
   in a project with other contributors (`promote-prefs` init has the steps).
 - HTML, CSS, browser JS: `modern-web-guidance` first, even when another skill drives the work;

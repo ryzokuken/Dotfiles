@@ -1,0 +1,26 @@
+{
+  "dismissed": {},
+  "skills": {
+    "exa-search": {
+      "commit": "53c2b03941c619606d9d4c2d619bce5c3d15a380",
+      "installedAt": "2026-12-05T15:54:41.571Z",
+      "skillFolderHash": "9488d268717aec25c6eaad59ca8355c262d171f0",
+      "skillPath": "skills/exa-search/SKILL.md",
+      "source": "exa-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/exa-labs/agent-skills.git",
+      "updatedAt": "2026-12-05T15:55:44.569Z"
+    },
+    "find-docs": {
+      "commit": "864b5aaa70c18658aa052de12e7d19ef9ba49cc4",
+      "installedAt": "2026-12-05T15:54:37.407Z",
+      "skillFolderHash": "146b79feebcd237647c93f0241e7ba9bee7813c9",
+      "skillPath": "skills/find-docs/SKILL.md",
+      "source": "upstash/context7",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/upstash/context7.git",
+      "updatedAt": "2026-12-05T15:54:37.407Z"
+    }
+  },
+  "version": 3
+}

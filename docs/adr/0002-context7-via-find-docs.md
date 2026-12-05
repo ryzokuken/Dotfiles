@@ -11,7 +11,7 @@ fetch docs for any library or CLI at a given version.
 ## Decision
 
 Use upstash's `find-docs` skill (`skills/find-docs/SKILL.md` in upstash/context7, branch
-`master`), delivered as a chezmoi external per [ADR 0001](0001-one-source-per-agent-tool.md).
+`master`), installed globally with the skills CLI per [ADR 0001](0001-one-source-per-agent-tool.md).
 Remove the connector and the MCP server.
 
 - The skill runs `npx ctx7@latest library|docs`, so it needs no install and is always current.

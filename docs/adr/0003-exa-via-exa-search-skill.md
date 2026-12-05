@@ -23,7 +23,7 @@ Keep Exa as the primary-source search, ahead of WebSearch in the lookup order. U
 `exa-search` skill (`skills/exa-search/SKILL.md` in exa-labs/agent-skills, branch `main`). It
 calls `POST https://api.exa.ai/search` with curl and `x-api-key: $EXA_API_KEY`.
 
-- Deliver it as a chezmoi external per [ADR 0001](0001-one-source-per-agent-tool.md).
+- Install it globally with the skills CLI per [ADR 0001](0001-one-source-per-agent-tool.md).
 - The key comes from Bitwarden per [ADR 0004](0004-secrets-from-bitwarden-at-init.md).
 - Remove the connector and the MCP server.
 

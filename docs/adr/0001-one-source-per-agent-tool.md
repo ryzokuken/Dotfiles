@@ -11,33 +11,54 @@ Agent tools reached Claude Code through several channels at once:
 - vendored skills
 
 Context7 and Exa each loaded twice, `/mcp` listed duplicates, and no channel was obviously
-canonical. Connectors sync through the Anthropic account but tie the tool to one vendor's
+canonical. Connectors sync through the Anthropic account but tie a tool to one vendor's
 clients.
 
 ## Decision
 
 Each agent tool has exactly one source. Pick it in this order:
 
-1. **A CLI plus an Agent Skills `SKILL.md`** from the tool's author. The skill is delivered by a
-   chezmoi external (`.chezmoiexternal.toml`, `refreshPeriod = "168h"`) into
-   `~/.agents/skills/<name>`, with a `dot_claude/skills/symlink_<name>` link. Prefer skills that
-   invoke `@latest` so the CLI stays current without an install.
+1. **A CLI plus an Agent Skills skill** from the tool's author, installed globally with the
+   skills CLI: `pnpx skills@latest add <source> --skill <name> -g -a claude-code zed -y`.
+   - The canonical copy lives in `~/.agents/skills/<name>` (Zed's global directory, shared by
+     the open-standard agents). Claude Code gets a symlink.
+   - Prefer skills that invoke `@latest` so the CLI stays current without an install.
 2. **The author's Claude Code plugin marketplace with `autoUpdate`**, when the tool needs hooks,
    agents or MCP that a skill cannot express.
 3. **A claude.ai connector**, only for tools used outside coding, such as the Google connectors
    that Claude Cowork shares with the desktop app. Unused ones stay switched off rather than
    removed.
 
-Every source auto-updates: chezmoi refreshes externals on `apply`, marketplaces through
-`autoUpdate`, and connectors are hosted. There is no `~/.mcp.json`. A project that needs an MCP
-server tracks its own `.mcp.json`.
-
+There is no `~/.mcp.json`. A project that needs an MCP server tracks its own `.mcp.json`.
 Secrets a tool needs follow [ADR 0004](0004-secrets-from-bitwarden-at-init.md).
+
+### Global skills across machines
+
+The skills CLI keeps a global lock at `~/.agents/.skill-lock.json` with the source, path,
+commit and folder hash of each skill.
+
+- **Tracking:** this repo tracks the lock as `.skill-lock.json`, and chezmoi deploys a symlink
+  to it. The CLI writes through symlinks (`realpath` in `src/lock/global.ts`), so each `add`,
+  `update` or `remove` shows up as a git diff to commit.
+- **Restoring:** `skills install` restores only project locks (vercel-labs/skills#683). Until
+  that changes, `run_onchange_after_restore-global-skills.mjs` reinstalls missing locked skills
+  on `chezmoi apply`. It fetches each source's latest commit, not the pinned one.
+- **Updating:** run `pnpx skills@latest update -g -y` (`skills check -g` previews), then commit
+  the lock diff. The CLI follows upstream path and branch changes, installs whole skill
+  folders, and runs the skills.sh audit.
+
+## Alternatives
+
+- **chezmoi externals per `SKILL.md`:** refreshed automatically, but each external fetches one
+  file from a hard-coded URL. They break on upstream path or branch renames, miss multi-file
+  skills, and get no audit or `check`.
+- **Third-party global managers** (reorx/skm, nanoxd/skl, skiletto, skillfold, leogriel): each
+  has a declarative global manifest and lock, but all are young, single-maintainer projects.
 
 ## Consequences
 
-- Both machines get the same skills from `chezmoi apply`, and other agents (Codex, Cursor) can
-  read `~/.agents/skills`.
-- External skills update unreviewed, once a week at most. Pin a commit if one breaks.
-- Revisit this decision if Claude Code gains native skill auto-update, or if a tool ships only
-  as MCP.
+- Both machines converge on the same skill set through `chezmoi apply`. Other agents can read
+  `~/.agents/skills`.
+- Updates are a manual, reviewable command, not a silent refresh.
+- Revisit when `skills install -g` (#683) ships: drop the restore script. Also revisit if
+  Claude Code gains native skill sync, or a tool ships only as MCP.

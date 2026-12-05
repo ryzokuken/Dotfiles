@@ -32,9 +32,11 @@ Global instructions deploy to `~/.claude/`. Edit them here, then `chezmoi apply`
 - `dot_agents/skills/` — skills in the open Agent Skills format, deployed to `~/.agents/skills/`;
   `dot_claude/skills/symlink_<name>` links each into `~/.claude/skills/`, the same layout
   `pnpx skills@latest add -g -a claude-code` produces. `promote-prefs` and `fix-issue` live
-  here. Third-party skills (`find-docs`, `exa-search`) come from `.chezmoiexternal.toml`,
-  refreshed weekly by `chezmoi apply` (`-R` forces it); they get the same symlinks. Decisions:
-  `docs/adr/`.
+  here. Third-party skills (`find-docs`, `exa-search`) are installed by the skills CLI
+  (`pnpx skills@latest add <src> --skill <name> -g -a claude-code zed -y`); its global lock is
+  tracked as `.skill-lock.json` and symlinked to `~/.agents/.skill-lock.json`, so installs and
+  `pnpx skills@latest update -g -y` show up as git diffs. `run_onchange_after_restore-global-skills.mjs`
+  installs missing locked skills on a new machine. Decisions: `docs/adr/`.
 - `dot_claude/hooks/guard-bash.mjs` — PreToolUse guard that blocks recursive forced `rm` and
   pushes to `main`/`master`. Its tests are in `tests/`; run `node --test "tests/*.test.mjs"` after editing it.
 - `dot_claude/executable_statusline.sh` — status bar: context bar, 5h/7d rate-limit bars with

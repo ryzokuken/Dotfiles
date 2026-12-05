@@ -1,0 +1,33 @@
+#!/usr/bin/env node
+// Installs any skill in the tracked global skills lock that is missing from ~/.agents/skills
+// (ADR 0001). The skills CLI has no global restore yet (vercel-labs/skills#683); drop this
+// script once `skills install -g` exists. Reinstalls fetch the source's latest commit.
+// .skill-lock.json hash: {{ include ".skill-lock.json" | sha256sum }}
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+
+const lockPath = {{ joinPath .chezmoi.sourceDir ".skill-lock.json" | toJson }};
+const agents = ["claude-code", "zed"]; // zed's global dir is ~/.agents/skills, the canonical copy
+
+const { skills } = JSON.parse(readFileSync(lockPath, "utf8"));
+const missing = new Map();
+for (const [name, { source }] of Object.entries(skills)) {
+  if (existsSync(join(homedir(), ".agents", "skills", name))) continue;
+  missing.set(source, [...(missing.get(source) ?? []), name]);
+}
+
+for (const [source, names] of missing) {
+  const args = ["skills@latest", "add", source, "--skill", ...names, "-g", "-a", ...agents, "-y"];
+  console.log(`restore-global-skills: pnpx ${args.join(" ")}`);
+  try {
+    // pnpx is a .cmd shim on Windows, which only runs through a shell.
+    execFileSync("pnpx", args, { stdio: "inherit", shell: process.platform === "win32" });
+  } catch (error) {
+    throw new Error(
+      `restore-global-skills: installing ${names.join(", ")} from ${source} failed (${error.message}); ` +
+        `check network and the source in ${lockPath}, then rerun \`chezmoi apply\``,
+    );
+  }
+}

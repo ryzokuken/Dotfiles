@@ -4,3 +4,7 @@
 */ -}}
 [data]
     exa_api_key = {{ (bitwarden "item" "Exa API").login.password | quote }}
+
+# Cross-platform run_ scripts are Node (Windows has no default .mjs interpreter).
+[interpreters.mjs]
+    command = "node"

@@ -11,7 +11,7 @@ to date. Every claim cites a primary source (numbers refer to Sources).
   [ADR 0004](../adr/0004-secrets-from-bitwarden-at-init.md).
 - **Key location:** the `env` block of `~/.claude/settings.json`, written by
   `modify_settings.json`.
-- **Skills:** chezmoi externals (`type = "file"`, `refreshPeriod`).
+- **Skills:** first chezmoi externals; replaced the same day by the skills CLI with a tracked global lock (see [ADR 0001](../adr/0001-one-source-per-agent-tool.md)): externals fetch one hard-coded file and miss path changes and multi-file skills.
 - **find-docs:** runs `npx ctx7@latest`, so it needs no install and no key.
 
 ## 1. Secret backends compared
