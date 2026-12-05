@@ -6,6 +6,7 @@
 {{- if eq .chezmoi.os "windows" }}
 	autocrlf = input
 	longpaths = true
+	symlinks = true
 {{- end }}
 [filter "lfs"]
 	clean = git-lfs clean -- %f

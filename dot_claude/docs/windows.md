@@ -18,6 +18,7 @@ machine learns a durable one.
   of `true` in repos that lack one.
 - GitHub remotes use HTTPS: `gh` is the git credential helper and `gh config git_protocol` is
   `https`, so one `gh auth login` covers pushes and PRs. ssh-agent is not running here.
+- Developer Mode is on, so git (`core.symlinks`) and chezmoi create real symlinks.
 - Keep task scripts cross-platform (no Bash-only commands in `package.json` scripts) and build paths
   with `node:path`.
 - The statusline scripts, systemd units, `.zshrc`, and `linux.md` are Linux-only and not deployed
