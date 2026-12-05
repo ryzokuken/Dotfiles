@@ -18,6 +18,8 @@ CI, pnpm setting) lives in that tool's config; prose here keeps only what needs 
   an earlier approach with its reasoning.
 - **Decide**: act on anything easily reversed and state the assumption.
 - **Values**: free software, open standards, accessibility, speed on modest hardware.
+- **Tools**: CLI tools and simple open toolchains over MCP servers and vendor-specific setup; one
+  trusted, auto-updating source per tool, with the fewest per-platform conditions.
 - Errors fail fast with operation, input, and fix; swallow nothing.
 - Warnings are errors: configure tools to fail on them; an unfixable one gets an inline ignore
   with its reason. Function size, complexity, and parameter limits live in lint config.

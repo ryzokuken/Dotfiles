@@ -10,6 +10,9 @@ pinned per project with `rust-toolchain.toml`.
 | Test | `cargo test` |
 | Supply chain | `cargo deny check` (install on the first Rust project) |
 
+Enable the `rust-analyzer-lsp` plugin in each Rust project's `.claude/settings.json`
+(`enabledPlugins`), never at user scope.
+
 ## Lints (`Cargo.toml`)
 
 ```toml
