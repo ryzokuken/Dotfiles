@@ -60,5 +60,9 @@ commit and folder hash of each skill.
 - Both machines converge on the same skill set through `chezmoi apply`. Other agents can read
   `~/.agents/skills`.
 - Updates are a manual, reviewable command, not a silent refresh.
+- Tools moved off connectors (Context7, Exa) are no longer reachable from Claude Cowork or its
+  scheduled tasks. This is accepted: both are developer tools. A Cowork need for one reopens the
+  connector question for that tool alone, and so would an agent-agnostic integration such as
+  Hermes.
 - Revisit when `skills install -g` (#683) ships: drop the restore script. Also revisit if
   Claude Code gains native skill sync, or a tool ships only as MCP.
