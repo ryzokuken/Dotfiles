@@ -1,2 +1,4 @@
 # Machine-local Claude Code permissions, in every repo
 **/.claude/settings.local.json
+# Desktop session worktrees, in case a repo's .git/info/exclude lacks them
+.claude/worktrees/

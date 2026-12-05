@@ -57,12 +57,11 @@ in the repo root. The plan must:
 Create the working branch before writing any code so changes are
 never left uncommitted on main.
 
-- Determine the branch prefix from the issue type: `fix/` for
-  bugs, `feat/` for features, `refactor/` for refactors, `docs/`
-  for documentation. When ambiguous, use `fix/`.
-- Create a branch named `{prefix}issue-$ARGUMENTS` based on
-  the upstream remote's main branch (e.g. `upstream/main` if the
-  `upstream` remote exists, otherwise `origin/main`)
+- In a desktop session, keep the `claude/...` branch the session
+  already has.
+- Otherwise create a branch named `claude/issue-$ARGUMENTS` based
+  on the upstream remote's main branch (e.g. `upstream/main` if
+  the `upstream` remote exists, otherwise `origin/main`)
 
 ## 4. Implement
 

@@ -42,9 +42,9 @@ GitHub reviews and comments); network or credential access beyond reading (cloni
   nondeterministic, or external boundaries; break the code to watch the test fail.
 
 ## Git
-- Work on a branch (`<slug>-<issue>`, or `<slug>`) in its own worktree (`EnterWorktree`) before
-  the first edit; parallel subagents each get one. A solo project that commits to `main` says so
-  in one line.
+- Work on a `claude/<slug>` branch (the desktop app's default naming) in its own worktree before
+  the first edit: a desktop session already has one, otherwise `EnterWorktree`. Parallel
+  subagents each get one. A solo project that commits to `main` says so in one line.
 - Subjects: plain imperative, <=72 chars, no type prefix; a body when the reason is not obvious.
   Commit each finished piece: PRs land by squash, so the PR title is the subject on `main`.
 - PR bodies describe the diff as it stands, in plain factual language, and carry `Fixes #N`.
