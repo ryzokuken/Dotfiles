@@ -34,7 +34,7 @@ Global instructions deploy to `~/.claude/`. Edit them here, then `chezmoi apply`
   `pnpx skills@latest add -g -a claude-code` produces. `promote-prefs` and `fix-issue` live
   here.
 - `dot_claude/hooks/guard-bash.mjs` — PreToolUse guard that blocks recursive forced `rm` and
-  pushes to `main`/`master`. Its tests are in `tests/`; run `node --test tests/` after editing it.
+  pushes to `main`/`master`. Its tests are in `tests/`; run `node --test "tests/*.test.mjs"` after editing it.
 - `dot_claude/executable_statusline.sh` — status bar: context bar, 5h/7d rate-limit bars with
   reset countdowns, and session cost in EUR; `executable_fetch-eur-rate.sh` feeds it the EUR/USD
   rate.

@@ -7,8 +7,9 @@ machine learns a durable one.
 - Use plain `bash`. `git`, `gh`, `node`, and `pnpm` are on its PATH; run them directly.
 - Reach for PowerShell only when a task needs it, and call the command itself, with no
   `pwsh -Command` wrapper.
-- winget portable installs (`actionlint`, `zizmor`) are missing from a session's frozen PATH; invoke
-  the binary by path.
+- winget portable installs (`actionlint`, `zizmor`, `shellcheck`, `shfmt`) are missing from a
+  session's frozen PATH; invoke the binary by path, or prepend
+  `$LOCALAPPDATA/Microsoft/WinGet/Links` for a `prek run`.
 - Deletion: no `trash` or `gio` here; list files before removing and never `rm -rf`.
 
 ## Files and repos

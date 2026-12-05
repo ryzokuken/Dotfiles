@@ -76,13 +76,19 @@ function positionals(tokens, valueOptions) {
   return result;
 }
 
+/** Resolve a `cd`/`-C` target; on Windows, Git Bash's `/c/...` means `C:/...`. */
+function changeDir(dir, target) {
+  const drive = process.platform === "win32" && /^\/([a-zA-Z])(\/|$)/.exec(target);
+  return resolve(dir, drive ? `${drive[1].toUpperCase()}:/${target.slice(3)}` : target);
+}
+
 /** Parse `git [options] push [args]`; null when the tokens are not a push. */
 function parsePush(tokens, cwd) {
   if (basename(tokens[0] ?? "") !== "git") return null;
   let dir = cwd;
   let i = 1;
   for (; i < tokens.length && tokens[i].startsWith("-"); i++) {
-    if (tokens[i] === "-C") dir = resolve(dir, tokens[i + 1] ?? "");
+    if (tokens[i] === "-C") dir = changeDir(dir, tokens[i + 1] ?? "");
     if (GIT_VALUE_OPTIONS.has(tokens[i])) i++;
   }
   if (tokens[i] !== "push") return null;
@@ -120,7 +126,7 @@ export function check(command, cwd, currentBranch = gitCurrentBranch) {
   for (const raw of segments(command)) {
     const tokens = stripPrefixes(raw);
     const shown = raw.join(" ");
-    if (tokens[0] === "cd" && tokens[1]) dir = resolve(dir, tokens[1]);
+    if (tokens[0] === "cd" && tokens[1]) dir = changeDir(dir, tokens[1]);
     if (isForcedRecursiveRm(tokens)) {
       return `BLOCKED recursive forced rm: \`${shown}\`. Use a recoverable delete instead (gio trash on Linux).`;
     }

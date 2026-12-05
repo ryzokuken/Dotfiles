@@ -19,6 +19,6 @@ types = ["shell"]
 id = "guard-bash-tests"
 name = "guard-bash tests"
 language = "system"
-entry = "node --test tests/"
+entry = "node --test tests/*.test.mjs"
 pass_filenames = false
 files = "^(dot_claude/hooks/|tests/)"

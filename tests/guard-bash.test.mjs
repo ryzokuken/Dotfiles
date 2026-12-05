@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -90,10 +91,17 @@ test("allows pushing a named feature branch from a checkout that sits on main", 
 });
 
 test("resolves the branch in the directory the command moves to", () => {
-  const branchOf = (dir) => (dir === "/repo/wt" ? "main" : "feature");
+  const branchOf = (dir) => (dir === resolve("/repo/wt") ? "main" : "feature");
   assert.notEqual(check("cd wt && git push", "/repo", branchOf), null);
   assert.notEqual(check("git -C wt push", "/repo", branchOf), null);
   assert.equal(check("cd elsewhere && git push", "/repo", branchOf), null);
+});
+
+test("reads Git Bash drive paths as Windows drives on Windows", () => {
+  const wt = resolve(process.platform === "win32" ? "C:/repo/wt" : "/c/repo/wt");
+  const branchOf = (dir) => (dir === wt ? "main" : "feature");
+  assert.notEqual(check("cd /c/repo/wt && git push", "/elsewhere", branchOf), null);
+  assert.notEqual(check("git -C /c/repo/wt push", "/elsewhere", branchOf), null);
 });
 
 test("the reason names the operation, the input and the fix", () => {
