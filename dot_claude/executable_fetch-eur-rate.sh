@@ -6,9 +6,9 @@ set -euo pipefail
 # Invoked by the fetch-eur-rate.service systemd user unit every 6 hours.
 
 CACHE_FILE="$HOME/.cache/claude-eur-rate"
+URL='https://api.frankfurter.app/latest?from=USD&to=EUR'
 
-rate=$(curl -sf --max-time 10 'https://api.frankfurter.app/latest?from=USD&to=EUR' |
-  jq -r '.rates.EUR') || {
+rate=$(curl -sf --max-time 10 "$URL" | jq -r '.rates.EUR') || {
   echo "fetch-eur-rate: network fetch failed, keeping existing cache" >&2
   exit 0
 }
