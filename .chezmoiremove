@@ -7,3 +7,6 @@
 # Skill dropped with the real-sign-in browsing use case
 .agents/skills/hedgedoc
 .claude/skills/hedgedoc
+
+# Never read by git (no core.excludesfile); global ignores live in ~/.config/git/ignore
+.gitignore
